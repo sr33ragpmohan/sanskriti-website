@@ -39,6 +39,16 @@ export function About() {
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {about.highlights.length > 0 && (
+                <ul className="space-y-3">
+                  {about.highlights.map((highlight) => (
+                    <li key={highlight} className="flex gap-4">
+                      <LotusMark className="mt-[0.6em] h-3.5 w-6 shrink-0 text-gold-500" />
+                      <span className="min-w-0">{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Reveal>
 
             {/* Where we plan weddings — Guruvayur first as the main focus. */}

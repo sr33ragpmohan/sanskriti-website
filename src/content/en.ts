@@ -47,6 +47,8 @@ export const en = {
     ...weddingIntro,
     title: { lead: 'A temple wedding is', accent: 'more than a ceremony.' } as AccentTitle,
     focus: 'Our focus',
+    /** Optional bullet points under the introduction. Used on the Malayalam page. */
+    highlights: [] as string[],
     principles,
   },
   services: {
