@@ -16,7 +16,7 @@ import { SectionHeading } from '../ui/SectionHeading'
  * Desktop places the photographs in the left column beside both text blocks.
  *
  * Depth: the two photographs unveil in turn and drift at different speeds, and
- * the inset lamp photograph moves ahead of the portrait as a separate layer.
+ * the inset garland photograph moves ahead of the portrait as a separate layer.
  */
 export function About() {
   const { about } = useCopy()
@@ -99,13 +99,7 @@ export function About() {
                 distance={30}
                 delay={0.25}
                 className="aspect-[4/5] border-[6px] border-ivory bg-sand sm:border-8"
-              >
-                {/* Warm glow over the lamp flame. */}
-                <div
-                  aria-hidden
-                  className="glow-breathe pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_38%_58%,rgba(255,196,110,0.32),transparent_45%)] mix-blend-screen"
-                />
-              </ParallaxMedia>
+              />
             </DepthLayer>
           </div>
 

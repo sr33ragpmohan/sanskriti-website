@@ -17,7 +17,7 @@ import { SectionHeading } from '../ui/SectionHeading'
  * drifts inside its frame at its own speed, and on desktop the middle column
  * moves slightly ahead of the page for layered depth.
  */
-const aspectPattern = ['4 / 5', '1 / 1', '3 / 4', '3 / 4', '4 / 5', '1 / 1']
+const aspectPattern = ['4 / 5', '3 / 2', '3 / 2', '4 / 5', '4 / 5', '3 / 2']
 /** Inner drift per tile, in px — varied so neighbouring photographs never move in lockstep. */
 const driftPattern = [18, 30, 26, 14, 32, 20]
 
