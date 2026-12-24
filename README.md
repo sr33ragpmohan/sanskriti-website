@@ -26,10 +26,18 @@ npm run preview    # serve the production build
 | About copy + principles | `src/content/about.ts` |
 | Approach steps | `src/content/approach.ts` |
 | Navigation links | `src/content/navigation.ts` |
+| Headings, buttons, form labels (English) | `src/content/en.ts` |
+| **All Malayalam text**, including its SEO title/description | `src/content/ml.ts` |
 | Enquiry form event types | `src/content/enquiry.ts` |
 | SEO title/description, Open Graph, JSON-LD | `index.html` |
 
 Contact details also appear in `index.html` (JSON-LD + `<noscript>`) — update both when they change.
+
+## Languages
+
+English is served at `/` and Malayalam at `/ml/`; the button in the header links between them.
+When English text changes, update the matching entry in `src/content/ml.ts`. Image descriptions
+have a Malayalam `altMl` beside `alt` in `src/content/images.ts`.
 
 ## Replacing placeholder photography
 

@@ -1,10 +1,11 @@
-// Injects server-rendered markup into dist/index.html so the page content,
+// Injects server-rendered markup into dist/index.html (English) and
+// dist/ml/index.html (Malayalam) so the page content,
 // headings and hero image are in the HTML for search engines, social previews
 // and a fast first paint. Runs after `vite build` and `vite build --ssr`
 // (see the `build` script in package.json). Build time only — nothing is
 // server-rendered at runtime; the deployed site is the static `dist/` folder.
 import { existsSync } from 'node:fs'
-import { readFile, writeFile, rm } from 'node:fs/promises'
+import { mkdir, readFile, writeFile, rm } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 const templatePath = new URL('../dist/index.html', import.meta.url)
@@ -20,13 +21,38 @@ if (!existsSync(serverEntry)) {
 }
 
 const template = await readFile(templatePath, 'utf8')
-const { render } = await import(serverEntry.href)
+const { render, mlMeta } = await import(serverEntry.href)
 
 if (!template.includes('<!--app-html-->')) {
   throw new Error('Prerender placeholder <!--app-html--> not found in dist/index.html')
 }
 
-await writeFile(templatePath, template.replace('<!--app-html-->', render()))
+/** Replaces exactly one match, so a change to index.html cannot silently leave English text on the Malayalam page. */
+function swap(html, pattern, value) {
+  if (!pattern.test(html)) throw new Error(`Prerender: ${pattern} not found in dist/index.html`)
+  return html.replace(pattern, (_, before, after) => before + value + after)
+}
+
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const mlUrl = 'https://sanskritieventplanners.online/ml/'
+
+let mlTemplate = template
+for (const [pattern, value] of [
+  [/(<html lang=")[^"]*(")/, 'ml'],
+  [/(<title>)[^<]*(<\/title>)/, escape(mlMeta.title)],
+  [/(<meta\s+name="description"\s+content=")[^"]*(")/, escape(mlMeta.description)],
+  [/(<link rel="canonical" href=")[^"]*(")/, mlUrl],
+  [/(<meta\s+property="og:locale"\s+content=")[^"]*(")/, 'ml_IN'],
+  [/(<meta\s+property="og:title"\s+content=")[^"]*(")/, escape(mlMeta.ogTitle)],
+  [/(<meta\s+property="og:description"\s+content=")[^"]*(")/, escape(mlMeta.ogDescription)],
+  [/(<meta\s+property="og:url"\s+content=")[^"]*(")/, mlUrl],
+]) {
+  mlTemplate = swap(mlTemplate, pattern, value)
+}
+
+await writeFile(templatePath, template.replace('<!--app-html-->', () => render('en')))
+await mkdir(new URL('../dist/ml/', import.meta.url), { recursive: true })
+await writeFile(new URL('../dist/ml/index.html', import.meta.url), mlTemplate.replace('<!--app-html-->', () => render('ml')))
 await rm(new URL('../dist-ssr', import.meta.url), { recursive: true, force: true })
 
-console.log('Prerendered dist/index.html')
+console.log('Prerendered dist/index.html and dist/ml/index.html')

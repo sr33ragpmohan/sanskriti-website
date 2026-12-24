@@ -13,6 +13,7 @@ import {
 import { AnimatePresence, m } from 'framer-motion'
 import { ArrowRight, Phone, X } from 'lucide-react'
 import { site } from '../../config/site'
+import { useCopy } from '../../i18n/locale'
 import { telHref, whatsappHref } from '../../lib/contact-links'
 import { EASE_LUXE } from '../../lib/motion'
 import { WhatsAppIcon } from '../ui/WhatsAppIcon'
@@ -51,11 +52,6 @@ export function useContactChooser() {
   )
 }
 
-const copy = {
-  whatsapp: { eyebrow: 'WhatsApp', title: 'Choose a number to message', action: 'Message' },
-  call: { eyebrow: 'Call', title: 'Choose a number to call', action: 'Call' },
-} satisfies Record<ContactKind, { eyebrow: string; title: string; action: string }>
-
 export function ContactChooserProvider({ children }: { children: ReactNode }) {
   const [request, setRequest] = useState<ChooserRequest | null>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
@@ -79,7 +75,8 @@ export function ContactChooserProvider({ children }: { children: ReactNode }) {
 function ChooserDialog({ request, onClose }: { request: ChooserRequest; onClose: () => void }) {
   const titleId = useId()
   const dialogRef = useRef<HTMLDivElement>(null)
-  const text = copy[request.kind]
+  const t = useCopy()
+  const text = t.chooser[request.kind]
   const icon = request.kind === 'whatsapp' ? <WhatsAppIcon /> : <Phone strokeWidth={1.4} />
 
   useEffect(() => {
@@ -140,19 +137,19 @@ function ChooserDialog({ request, onClose }: { request: ChooserRequest; onClose:
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t.common.close}
             className="-mt-1 -mr-2 flex size-11 shrink-0 cursor-pointer items-center justify-center text-plum-900 focus-visible:outline-2 focus-visible:outline-gold-500"
           >
             <X className="size-5" strokeWidth={1.5} aria-hidden />
           </button>
         </div>
-        <p className="mt-2 text-[1.0625rem] lg:text-[1.125rem] leading-relaxed text-muted">All three numbers reach the Sanskriti team.</p>
+        <p className="mt-2 text-[1.0625rem] lg:text-[1.125rem] leading-relaxed text-muted">{t.chooser.note}</p>
 
         <ul className="mt-6 border-t border-plum-900/10">
           {site.contact.phones.map((phone) => (
             <li key={phone.e164} className="border-b border-plum-900/10">
               <a
-                href={request.kind === 'whatsapp' ? whatsappHref(request.message, phone.e164) : telHref(phone.e164)}
+                href={request.kind === 'whatsapp' ? whatsappHref(request.message ?? t.whatsappMessage, phone.e164) : telHref(phone.e164)}
                 {...(request.kind === 'whatsapp' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 onClick={onClose}
                 className="group flex min-h-16 items-center gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"

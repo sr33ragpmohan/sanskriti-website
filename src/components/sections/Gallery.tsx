@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { galleryImages } from '../../content/images'
+import { Accented, useCopy } from '../../i18n/locale'
 import { Container } from '../ui/Container'
 import { DepthLayer } from '../ui/DepthLayer'
 import { ParallaxMedia } from '../ui/ParallaxMedia'
@@ -21,6 +22,7 @@ const aspectPattern = ['4 / 5', '1 / 1', '3 / 4', '3 / 4', '4 / 5', '1 / 1']
 const driftPattern = [18, 30, 26, 14, 32, 20]
 
 export function Gallery() {
+  const { gallery } = useCopy()
   const hasPlaceholders = galleryImages.some((image) => image.placeholder)
 
   return (
@@ -31,22 +33,17 @@ export function Gallery() {
             <SectionHeading
               id="gallery-title"
               index="04"
-              eyebrow="Weddings & Events"
-              title={
-                <>
-                  Celebrations, <em>beautifully considered.</em>
-                </>
-              }
+              eyebrow={gallery.eyebrow}
+              title={<Accented title={gallery.title} />}
             />
           </div>
           <Reveal delay={0.2} className="lg:col-span-4 lg:col-start-9">
             <p className="text-[1.1875rem] lg:text-[1.3125rem] leading-[1.75] text-muted sm:leading-[1.8]">
-              Ceremonies, rituals and the quiet moments in between — each shaped by its setting, its traditions and the
-              people at its heart.
+              {gallery.intro}
             </p>
             {hasPlaceholders && (
               <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted/80">
-                Imagery shown is for visual inspiration. Photographs from Sanskriti celebrations will be added here.
+                {gallery.placeholderNote}
               </p>
             )}
           </Reveal>
@@ -85,7 +82,7 @@ export function Gallery() {
         </ul>
 
         <p aria-hidden className="eyebrow mt-6 flex items-center gap-3 text-muted md:hidden">
-          Swipe to explore
+          {gallery.swipe}
           <ArrowRight strokeWidth={1.5} className="size-4" />
         </p>
       </Container>

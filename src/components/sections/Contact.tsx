@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { m } from 'framer-motion'
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react'
 import { site } from '../../config/site'
+import { Accented, useCopy } from '../../i18n/locale'
 import { cn } from '../../lib/cn'
 import { mailtoHref, telHref, whatsappHref } from '../../lib/contact-links'
 import { useContactChooser } from '../contact/ContactChooser'
@@ -64,6 +65,7 @@ function EmailAddress() {
 const rowLink = cn('group flex min-h-[4.75rem] items-center gap-4 py-4', focusRing)
 
 export function Contact() {
+  const t = useCopy()
   const chooseNumber = useContactChooser()
 
   return (
@@ -74,23 +76,18 @@ export function Contact() {
           <SectionHeading
             id="contact-title"
             index="05"
-            eyebrow="Contact"
-            title={
-              <>
-                Start planning <em>with Sanskriti.</em>
-              </>
-            }
+            eyebrow={t.contact.eyebrow}
+            title={<Accented title={t.contact.title} />}
           />
           <m.p {...revealMotion(0.2, 18)} className="mt-6 text-[1.1875rem] leading-[1.75] text-muted lg:text-[1.3125rem]">
-            Share a few details about your wedding or event — the date, the place and the kind of celebration you have in
-            mind — and we will get back to you to talk it through.
+            {t.contact.intro}
           </m.p>
 
           {/* Full-width, thumb-sized contact rows — WhatsApp first. They arrive one after another. */}
           <ul className="mt-10 divide-y divide-plum-900/10 border-y border-plum-900/10">
             <m.li {...revealMotion(0.1, 14)}>
                 <a
-                  href={whatsappHref()}
+                  href={whatsappHref(t.whatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={chooseNumber('whatsapp')}
@@ -99,7 +96,7 @@ export function Contact() {
                   <RowIcon>
                     <WhatsAppIcon />
                   </RowIcon>
-                  <RowText label="WhatsApp">Message us directly</RowText>
+                  <RowText label="WhatsApp">{t.contact.whatsappValue}</RowText>
                   <RowArrow />
                 </a>
               </m.li>
@@ -109,7 +106,7 @@ export function Contact() {
                   <Phone strokeWidth={1.4} />
                 </RowIcon>
                 <div className="min-w-0 flex-1">
-                  <p className="eyebrow pt-1 text-muted">Call us</p>
+                  <p className="eyebrow pt-1 text-muted">{t.contact.callLabel}</p>
                   <ul className="mt-1 divide-y divide-plum-900/10">
                     {site.contact.phones.map((phone) => (
                       <li key={phone.e164}>
@@ -127,12 +124,12 @@ export function Contact() {
               </m.li>
 
               <m.li {...revealMotion(0.26, 14)}>
-                <a href={mailtoHref()} className={rowLink}>
+                <a href={mailtoHref(t.emailSubject)} className={rowLink}>
                   <RowIcon>
                     <Mail strokeWidth={1.4} />
                   </RowIcon>
                   {/* The address is long: slightly smaller on phones, arrow dropped on the narrowest screens. */}
-                  <RowText label="Email" valueClassName="text-[1.0625rem] [overflow-wrap:anywhere] min-[400px]:text-[1.1875rem] lg:text-[1.3125rem]">
+                  <RowText label={t.contact.emailLabel} valueClassName="text-[1.0625rem] [overflow-wrap:anywhere] min-[400px]:text-[1.1875rem] lg:text-[1.3125rem]">
                     <EmailAddress />
                   </RowText>
                   <RowArrow className="max-[399px]:hidden" />
@@ -143,8 +140,8 @@ export function Contact() {
                 <RowIcon>
                   <MapPin strokeWidth={1.4} />
                 </RowIcon>
-                <RowText label="Location">
-                  {site.location.cityOfficial}, {site.location.region}
+                <RowText label={t.contact.locationLabel}>
+                  {t.place.cityOfficial}, {t.place.region}
                 </RowText>
               </m.li>
             </ul>
