@@ -2,6 +2,8 @@ export interface ImageAsset {
   /** Local path (e.g. /images/gallery/haldi.jpg) or a remote URL. */
   src: string
   alt: string
+  /** Malayalam description, used on /ml/. Falls back to `alt`. */
+  altMl?: string
   /**
    * true = temporary inspiration imagery, NOT a photograph of a Sanskriti event.
    * Set to false (or remove) once replaced with the company's own photography.

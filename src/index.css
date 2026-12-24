@@ -79,6 +79,64 @@
   text-transform: uppercase;
 }
 
+/* ---------------------------------------------------------------------------
+ * Malayalam (/ml/). Unlayered, so these win over the utility classes.
+ * The script is wider and taller than Latin, needs room for its vowel signs and
+ * conjuncts, and has no italic or letter-spaced form.
+ * ------------------------------------------------------------------------ */
+html:lang(ml) {
+  --font-serif: "Cormorant Garamond Variable", "Noto Serif Malayalam Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", "Noto Sans Malayalam Variable", ui-sans-serif, system-ui, sans-serif;
+  font-synthesis-style: none;
+  overflow-wrap: break-word;
+}
+
+html:lang(ml) :is(.eyebrow, h1, h2, h3, a, button, p, span):not(:lang(en)) {
+  letter-spacing: 0;
+}
+
+html:lang(ml) :is(h1, h2, h3) {
+  line-height: 1.4;
+}
+
+/* Long compound words may break only when a narrow column cannot fit them. */
+html:lang(ml) main :is(p, li, h2, h3) {
+  overflow-wrap: anywhere;
+}
+
+/* Labels and numbers sitting beside other text keep their full width. */
+html:lang(ml) main :is(p, li) span {
+  overflow-wrap: break-word;
+}
+
+html:lang(ml) h1 {
+  font-size: max(clamp(1.6rem, 8vw, 2.1rem), min(4.7vw, 4.1rem));
+}
+
+/* The desktop hero buttons use a very small Latin size that is hard to read in Malayalam. */
+html:lang(ml) #top a {
+  font-size: 0.875rem;
+}
+
+html:lang(ml) section h2 {
+  font-size: max(clamp(1.45rem, 7.2vw, 1.75rem), min(3.3vw, 2.8rem));
+}
+
+/* The three-line promise in About. */
+html:lang(ml) main p.font-serif {
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1.45;
+}
+
+/* Sized so the longest verbs fit the narrow list columns. */
+html:lang(ml) main li p:not(.eyebrow) {
+  font-size: 1.0625rem;
+}
+
+html:lang(ml) h3.font-serif {
+  font-size: clamp(1rem, 4.8vw, 1.3rem);
+}
+
 /* Horizontal scrollers (mobile gallery) without a visible scrollbar. */
 @utility no-scrollbar {
   scrollbar-width: none;

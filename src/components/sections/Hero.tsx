@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties } from 'react'
 import { m, useTransform } from 'framer-motion'
 import { images } from '../../content/images'
-import { site } from '../../config/site'
+import { useCopy } from '../../i18n/locale'
 import { cn } from '../../lib/cn'
 import { useParallax } from '../../hooks/useParallax'
 import { useDepthLayer, usePointerDepth } from '../../hooks/usePointerDepth'
@@ -38,6 +38,7 @@ const HERO_DESKTOP_CAPTION = 'lg:text-[0.6875rem] lg:tracking-[0.26em]'
 const HERO_DESKTOP_CTA = 'lg:text-[0.6875rem] lg:tracking-[0.22em]'
 
 export function Hero() {
+  const t = useCopy()
   const sectionRef = useRef<HTMLElement>(null)
 
   const depth = usePointerDepth()
@@ -64,10 +65,10 @@ export function Hero() {
           <p className="hero-rise flex items-center gap-4" style={{ animationDelay: '100ms' }}>
             <LotusMark className="float-soft h-4 w-7 shrink-0 text-gold-500" />
             <span className="eyebrow text-plum-700 sm:hidden">
-              {site.name} · {site.location.region}
+              {t.hero.name} · {t.place.region}
             </span>
             <span className="eyebrow hidden text-plum-700 sm:inline">
-              {site.name} · {site.tagline}
+              {t.hero.name} · {t.tagline}
             </span>
           </p>
 
@@ -76,16 +77,16 @@ export function Hero() {
             className="mt-5 font-serif text-[clamp(3.2rem,8vw,6.9rem)] leading-[0.92] font-normal tracking-[-0.025em] text-plum-900 sm:mt-7"
           >
             <span className="hero-line block" style={{ animationDelay: '200ms' }}>
-              Your Moment.
+              {t.hero.lines[0]}
             </span>{' '}
             <span className="hero-line block text-plum-700 italic" style={{ animationDelay: '340ms' }}>
-              Perfectly
+              {t.hero.lines[1]}
             </span>{' '}
             <span
               className="hero-line block pl-[0.6em] text-plum-700 italic sm:pl-[0.9em]"
               style={{ animationDelay: '480ms' }}
             >
-              Planned.
+              {t.hero.lines[2]}
             </span>
           </h1>
         </m.div>
@@ -134,27 +135,27 @@ export function Hero() {
             className={cn('hero-rise eyebrow mt-8 hidden justify-end gap-3 text-muted lg:flex', HERO_DESKTOP_CAPTION)}
             style={{ animationDelay: '1100ms' }}
           >
-            Planning <span className="text-gold-500">·</span> Design <span className="text-gold-500">·</span> Coordination
+            {t.hero.caption[0]} <span className="text-gold-500">·</span> {t.hero.caption[1]}{' '}
+            <span className="text-gold-500">·</span> {t.hero.caption[2]}
           </p>
         </div>
 
-        <div className="pt-4 sm:pt-0 lg:col-span-6 lg:row-start-2 lg:pt-10">
+        <div className="pt-4 sm:pt-0 lg:col-span-7 lg:row-start-2 lg:pt-10">
           <p
             className="hero-rise max-w-md text-[1.1875rem] leading-[1.75] text-muted sm:leading-[1.8] lg:text-[1.0625rem]"
             style={{ animationDelay: '640ms' }}
           >
-            From intimate celebrations to grand weddings, Sanskriti brings together planning, design and seamless event
-            coordination to create celebrations worth remembering.
+            {t.hero.intro}
           </p>
           <div
             className="hero-rise mt-8 flex flex-col items-stretch gap-4 sm:mt-9 sm:flex-row sm:items-center sm:gap-9"
             style={{ animationDelay: '800ms' }}
           >
             <Button href="#contact" variant="primary" arrow className={cn('w-full sm:w-auto', HERO_DESKTOP_CTA)}>
-              Plan Your Event
+              {t.hero.primary}
             </Button>
-            <TextLink href="#services" className={cn('min-h-11 self-center sm:self-auto', HERO_DESKTOP_CTA)}>
-              Explore Our Services
+            <TextLink href="#services" className={cn('min-h-11 self-center whitespace-nowrap sm:self-auto', HERO_DESKTOP_CTA)}>
+              {t.hero.secondary}
             </TextLink>
           </div>
         </div>

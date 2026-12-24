@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Phone } from 'lucide-react'
+import { useCopy } from '../../i18n/locale'
 import { telHref, whatsappHref } from '../../lib/contact-links'
 import { cn } from '../../lib/cn'
 import { useContactChooser } from '../contact/ContactChooser'
@@ -14,6 +15,7 @@ import { WhatsAppIcon } from '../ui/WhatsAppIcon'
  */
 export function MobileActionBar() {
   const [visible, setVisible] = useState(false)
+  const t = useCopy()
   const chooseNumber = useContactChooser()
 
   useEffect(() => {
@@ -53,23 +55,23 @@ export function MobileActionBar() {
     >
       <div className="mx-auto grid max-w-lg grid-cols-[1.5fr_1fr] gap-2.5">
         <Button
-          href={whatsappHref()}
+          href={whatsappHref(t.whatsappMessage)}
           external
           variant="primary"
           icon={<WhatsAppIcon />}
           onClick={chooseNumber('whatsapp')}
-          className="h-12 px-4 tracking-[0.18em]"
+          className="h-12 max-sm:px-3 tracking-[0.18em]"
         >
-          WhatsApp Us
+          {t.common.whatsappUs}
         </Button>
         <Button
           href={telHref()}
           variant="outline"
           icon={<Phone />}
           onClick={chooseNumber('call')}
-          className="h-12 bg-ivory px-4 tracking-[0.18em]"
+          className="h-12 bg-ivory max-sm:px-3 tracking-[0.18em]"
         >
-          Call
+          {t.common.call}
         </Button>
       </div>
     </div>

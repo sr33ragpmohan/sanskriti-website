@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { navigation } from '../../content/navigation'
 import { site } from '../../config/site'
+import { useCopy } from '../../i18n/locale'
 import { whatsappHref } from '../../lib/contact-links'
 import { cn } from '../../lib/cn'
 import { useContactChooser } from '../contact/ContactChooser'
@@ -9,10 +9,12 @@ import { Button } from '../ui/Button'
 import { Container } from '../ui/Container'
 import { Logo } from '../ui/Logo'
 import { WhatsAppIcon } from '../ui/WhatsAppIcon'
+import { LanguageSwitch } from './LanguageSwitch'
 import { MobileMenu } from './MobileMenu'
 
 export function Navbar() {
   const chooseNumber = useContactChooser()
+  const t = useCopy()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -28,7 +30,7 @@ export function Navbar() {
     const root = document.documentElement
     root.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false)
-    const onResize = () => window.innerWidth >= 1024 && setMenuOpen(false)
+    const onResize = () => window.innerWidth >= 1280 && setMenuOpen(false)
     window.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
     return () => {
@@ -49,33 +51,35 @@ export function Navbar() {
     >
       <Container
         className={cn(
-          'flex items-center justify-between transition-[height] duration-500 ease-luxe',
+          'flex items-center justify-between gap-3 transition-[height] duration-500 ease-luxe',
           solid ? 'h-18' : 'h-20 lg:h-24',
         )}
       >
         <a
           href="#top"
-          className="flex items-center gap-3.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500"
-          aria-label={`${site.legalName} — back to top`}
+          className="flex items-center gap-3.5 rounded-full max-[479px]:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500"
+          aria-label={t.common.backToTop}
           onClick={() => setMenuOpen(false)}
         >
           <Logo decorative className="size-11 ring-1 ring-gold-500/30 lg:size-12" />
-          <span className="flex flex-col leading-none">
-            <span className="font-serif text-[1.4rem] font-medium tracking-[0.24em] uppercase">{site.name}</span>
-            <span className="mt-1.5 text-[0.6875rem] font-semibold tracking-[0.16em] text-gold-600 uppercase max-[399px]:hidden">
-              {site.tagline}
+          {/* The medallion carries the name on its own on the very smallest phones. */}
+          <span className="flex flex-col leading-none max-[349px]:hidden">
+            <span lang="en" className="font-serif text-[1.4rem] font-medium tracking-[0.24em] uppercase max-[479px]:text-[1.2rem] max-[479px]:tracking-[0.1em] max-[389px]:text-[1.1rem] max-[389px]:tracking-[0.04em]">{site.name}</span>
+            <span className="mt-1.5 text-[0.6875rem] font-semibold tracking-[0.16em] text-gold-600 uppercase max-[479px]:hidden xl:max-w-48 xl:leading-[1.3]">
+              {t.tagline}
             </span>
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-8 xl:gap-10">
-            {navigation.map((item) => (
+        {/* The full menu needs 1280px beside the logo and button; below that the Menu button takes over. */}
+        <nav aria-label="Primary" className="hidden xl:block">
+          <ul className="flex items-center gap-7">
+            {t.navigation.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   className={cn(
-                    'eyebrow relative py-2 text-plum-900/70 transition-colors duration-300 hover:text-plum-900',
+                    'eyebrow relative py-2 whitespace-nowrap text-plum-900/70 transition-colors duration-300 hover:text-plum-900',
                     'after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold-500',
                     'after:transition-transform after:duration-500 after:ease-luxe hover:after:scale-x-100',
                     'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500',
@@ -88,42 +92,47 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <div className="hidden lg:block">
-          <Button
-            href={whatsappHref()}
-            external
-            variant="primary"
-            icon={<WhatsAppIcon />}
-            onClick={chooseNumber('whatsapp')}
-            className="h-11 px-5"
-          >
-            WhatsApp Us
-          </Button>
-        </div>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-6">
+          <LanguageSwitch />
 
-        <button
-          type="button"
-          className="-mr-1 flex h-11 items-center gap-3 focus-visible:outline-2 focus-visible:outline-gold-500 lg:hidden"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span className="eyebrow">{menuOpen ? 'Close' : 'Menu'}</span>
-          <span aria-hidden className="relative block h-3 w-6">
-            <span
-              className={cn(
-                'absolute left-0 h-px w-6 bg-current transition-all duration-500 ease-luxe',
-                menuOpen ? 'top-1.5 rotate-45' : 'top-0',
-              )}
-            />
-            <span
-              className={cn(
-                'absolute right-0 h-px bg-current transition-all duration-500 ease-luxe',
-                menuOpen ? 'top-1.5 w-6 -rotate-45' : 'top-3 w-4',
-              )}
-            />
-          </span>
-        </button>
+          <div className="hidden lg:block">
+            <Button
+              href={whatsappHref(t.whatsappMessage)}
+              external
+              variant="primary"
+              icon={<WhatsAppIcon />}
+              onClick={chooseNumber('whatsapp')}
+              className="h-11 px-5"
+            >
+              {t.common.whatsappUs}
+            </Button>
+          </div>
+
+          <button
+            type="button"
+            className="-mr-1 flex h-11 min-w-11 items-center justify-end gap-3 focus-visible:outline-2 focus-visible:outline-gold-500 xl:hidden"
+            aria-label={menuOpen ? t.common.close : t.common.menu}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="eyebrow max-sm:hidden">{menuOpen ? t.common.close : t.common.menu}</span>
+            <span aria-hidden className="relative block h-3 w-6">
+              <span
+                className={cn(
+                  'absolute left-0 h-px w-6 bg-current transition-all duration-500 ease-luxe',
+                  menuOpen ? 'top-1.5 rotate-45' : 'top-0',
+                )}
+              />
+              <span
+                className={cn(
+                  'absolute right-0 h-px bg-current transition-all duration-500 ease-luxe',
+                  menuOpen ? 'top-1.5 w-6 -rotate-45' : 'top-3 w-4',
+                )}
+              />
+            </span>
+          </button>
+        </div>
       </Container>
 
       <AnimatePresence>{menuOpen && <MobileMenu onNavigate={() => setMenuOpen(false)} />}</AnimatePresence>

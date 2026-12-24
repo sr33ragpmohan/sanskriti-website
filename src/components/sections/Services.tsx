@@ -1,7 +1,8 @@
 import { m } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { images } from '../../content/images'
-import { services, type Service } from '../../content/services'
+import type { Service } from '../../content/services'
+import { Accented, useCopy } from '../../i18n/locale'
 import { cn } from '../../lib/cn'
 import { revealMotion } from '../../lib/motion'
 import { TextLink } from '../ui/Button'
@@ -43,6 +44,8 @@ function ServiceIcon({ service, size = 'md', className }: { service: Service; si
 }
 
 function FeaturedServiceCard({ service }: { service: Service }) {
+  const t = useCopy()
+
   return (
     <m.li
       {...revealMotion()}
@@ -64,11 +67,11 @@ function FeaturedServiceCard({ service }: { service: Service }) {
           </span>
         </div>
         <div className="sm:mt-auto sm:pt-14">
-          <p className="eyebrow text-plum-700">End-to-end</p>
+          <p className="eyebrow text-plum-700">{t.services.featuredLabel}</p>
           <h3 className="mt-3 font-serif text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.05] text-plum-900">{service.title}</h3>
           <p className="mt-4 max-w-sm text-[1.0625rem] lg:text-[1.125rem] leading-[1.75] text-muted">{service.description}</p>
           <TextLink href="#contact" className="mt-6 min-h-11 sm:mt-7">
-            Start planning
+            {t.services.featuredLink}
           </TextLink>
         </div>
       </div>
@@ -112,9 +115,11 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
  * service scannable in about one screen. Native <details>, no JavaScript.
  */
 function ServiceList({ items }: { items: Service[] }) {
+  const t = useCopy()
+
   return (
     <Reveal className="mt-12 sm:hidden">
-      <p className="eyebrow text-muted">Or choose individual services</p>
+      <p className="eyebrow text-muted">{t.services.individual}</p>
       <ul className="mt-4 border-t border-plum-900/10">
         {items.map((service) => (
           <li key={service.id} className="border-b border-plum-900/10">
@@ -142,7 +147,8 @@ function ServiceList({ items }: { items: Service[] }) {
 }
 
 export function Services() {
-  const [featured, ...rest] = services
+  const t = useCopy()
+  const [featured, ...rest] = t.services.items
 
   return (
     <section id="services" aria-labelledby="services-title" className="bg-parchment py-20 sm:py-32 lg:py-40">
@@ -152,18 +158,13 @@ export function Services() {
             <SectionHeading
               id="services-title"
               index="02"
-              eyebrow="Our Services"
-              title={
-                <>
-                  Everything your celebration needs, <em>in one place.</em>
-                </>
-              }
+              eyebrow={t.services.eyebrow}
+              title={<Accented title={t.services.title} />}
             />
           </div>
           <Reveal delay={0.2} className="lg:col-span-4 lg:col-start-9">
             <p className="text-[1.1875rem] lg:text-[1.3125rem] leading-[1.75] text-muted sm:leading-[1.8]">
-              Choose complete wedding planning, or only the services you need — for weddings at Guruvayur and other
-              temples across Kerala, and for events of your own.
+              {t.services.intro}
             </p>
           </Reveal>
         </div>

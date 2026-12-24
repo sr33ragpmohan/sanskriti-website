@@ -1,4 +1,5 @@
 import type { ImgHTMLAttributes } from 'react'
+import { useLocale } from '../../i18n/locale'
 import { cn } from '../../lib/cn'
 import { sizedSrc, srcSetFor, type ImageAsset } from '../../lib/images'
 
@@ -22,12 +23,13 @@ export function ResponsiveImage({
   style,
   ...rest
 }: ResponsiveImageProps) {
+  const locale = useLocale()
   return (
     <img
       src={sizedSrc(image.src, widths[widths.length - 1])}
       srcSet={srcSetFor(image.src, widths)}
       sizes={sizes}
-      alt={image.alt}
+      alt={locale === 'ml' ? (image.altMl ?? image.alt) : image.alt}
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}

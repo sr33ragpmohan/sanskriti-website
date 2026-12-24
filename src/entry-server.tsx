@@ -1,12 +1,15 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App'
+import type { Locale } from './i18n/locale'
 
-/** Used at build time only, to prerender the page into dist/index.html. */
-export function render() {
+export { mlMeta } from './content/ml'
+
+/** Used at build time only, to prerender each language into dist/. */
+export function render(locale: Locale) {
   return renderToString(
     <StrictMode>
-      <App />
+      <App locale={locale} />
     </StrictMode>,
   )
 }

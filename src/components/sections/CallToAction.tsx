@@ -3,6 +3,7 @@ import { m } from 'framer-motion'
 import { Phone } from 'lucide-react'
 import { images } from '../../content/images'
 import { useParallax } from '../../hooks/useParallax'
+import { useCopy } from '../../i18n/locale'
 import { telHref, whatsappHref } from '../../lib/contact-links'
 import { revealMotion } from '../../lib/motion'
 import { useContactChooser } from '../contact/ContactChooser'
@@ -19,6 +20,7 @@ import { WhatsAppIcon } from '../ui/WhatsAppIcon'
  * breathes over it and a few specks of lamp light rise; the copy arrives in turn.
  */
 export function CallToAction() {
+  const t = useCopy()
   const chooseNumber = useContactChooser()
   const panelRef = useRef<HTMLDivElement>(null)
   const backdropDrift = useParallax(panelRef, 28)
@@ -59,24 +61,24 @@ export function CallToAction() {
             id="cta-title"
             className="mx-auto mt-8 max-w-3xl font-serif text-[clamp(2.5rem,5.6vw,4.75rem)] leading-[1.02] font-normal tracking-[-0.015em]"
           >
-            Let’s Create Something <em className="text-gold-200 italic">Beautiful.</em>
+            {t.cta.title.lead} <em className="text-gold-200 italic">{t.cta.title.accent}</em>
           </m.h2>
           <m.p {...revealMotion(0.3, 18)} className="mx-auto mt-6 max-w-lg text-[1.1875rem] lg:text-[1.3125rem] leading-[1.8] text-ivory/75">
-            Tell us about your wedding or event, and let’s start planning a celebration that feels uniquely yours.
+            {t.cta.intro}
           </m.p>
           <m.div
             {...revealMotion(0.42, 14)}
             className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
           >
             <Button
-              href={whatsappHref()}
+              href={whatsappHref(t.whatsappMessage)}
               external
               variant="light"
               icon={<WhatsAppIcon />}
               onClick={chooseNumber('whatsapp')}
               className="w-full sm:w-auto"
             >
-              WhatsApp Us
+              {t.common.whatsappUs}
             </Button>
             <Button
               href={telHref()}
@@ -85,7 +87,7 @@ export function CallToAction() {
               onClick={chooseNumber('call')}
               className="w-full sm:w-auto"
             >
-              Call Us
+              {t.common.callUs}
             </Button>
           </m.div>
         </m.div>

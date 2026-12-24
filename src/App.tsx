@@ -10,8 +10,19 @@ import { Contact } from './components/sections/Contact'
 import { Gallery } from './components/sections/Gallery'
 import { Hero } from './components/sections/Hero'
 import { Services } from './components/sections/Services'
+import { LocaleProvider, useCopy, type Locale } from './i18n/locale'
 
-export default function App() {
+export default function App({ locale }: { locale: Locale }) {
+  return (
+    <LocaleProvider locale={locale}>
+      <Page />
+    </LocaleProvider>
+  )
+}
+
+function Page() {
+  const t = useCopy()
+
   return (
     // LazyMotion + `m` components keep the animation bundle small.
     <LazyMotion features={domAnimation} strict>
@@ -19,7 +30,7 @@ export default function App() {
         {/* Every WhatsApp / Call button opens a chooser for the three numbers. */}
         <ContactChooserProvider>
           <a href="#main" className="skip-link">
-            Skip to content
+            {t.common.skip}
           </a>
           <Navbar />
           <main id="main">

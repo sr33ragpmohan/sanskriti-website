@@ -1,10 +1,12 @@
 import { m } from 'framer-motion'
-import { approachSteps } from '../../content/approach'
+import { Accented, useCopy } from '../../i18n/locale'
 import { EASE_LUXE, revealMotion } from '../../lib/motion'
 import { Container } from '../ui/Container'
 import { SectionHeading } from '../ui/SectionHeading'
 
 export function Approach() {
+  const { approach } = useCopy()
+
   return (
     <section id="approach" aria-labelledby="approach-title" className="bg-ivory py-20 sm:py-32 lg:py-40">
       <Container>
@@ -15,22 +17,17 @@ export function Approach() {
             align="center"
             eyebrow={
               <>
-                <span className="sm:hidden">Our Approach</span>
-                <span className="hidden sm:inline">Why Sanskriti · Our Approach</span>
+                <span className="sm:hidden">{approach.eyebrowShort}</span>
+                <span className="hidden sm:inline">{approach.eyebrow}</span>
               </>
             }
-            title={
-              <>
-                Thoughtful from the first conversation <em>to the final moment.</em>
-              </>
-            }
+            title={<Accented title={approach.title} />}
           />
           <m.p
             {...revealMotion(0.2, 18)}
             className="mt-6 max-w-2xl text-[1.1875rem] lg:text-[1.3125rem] leading-[1.75] text-muted sm:mt-7 sm:leading-[1.8] lg:mx-auto"
           >
-            Every celebration is different, so our planning begins with you. This is the approach we bring to each
-            wedding and event — four stages that keep every detail considered and every moving piece in step.
+            {approach.intro}
           </m.p>
         </div>
 
@@ -47,7 +44,7 @@ export function Approach() {
             transition={{ duration: 1.8, ease: EASE_LUXE, delay: 0.2 }}
             className="absolute top-7 bottom-7 left-7 w-px origin-top-left bg-gold-500/35 sm:top-9 sm:bottom-9 sm:left-9 lg:right-[12.5%] lg:bottom-auto lg:left-[12.5%] lg:h-px lg:w-auto"
           />
-          {approachSteps.map((step, i) => (
+          {approach.steps.map((step, i) => (
             <m.li
               key={step.title}
               {...revealMotion(0.15 + i * 0.12, 18)}
