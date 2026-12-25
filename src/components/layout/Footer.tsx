@@ -1,7 +1,7 @@
 import { m } from 'framer-motion'
 import { site } from '../../config/site'
 import { useCopy } from '../../i18n/locale'
-import { mailtoHref, primaryPhone, telHref, whatsappHref } from '../../lib/contact-links'
+import { mailtoHref, whatsappHref } from '../../lib/contact-links'
 import { revealMotion } from '../../lib/motion'
 import { useContactChooser } from '../contact/ContactChooser'
 import { Container } from '../ui/Container'
@@ -43,15 +43,6 @@ export function Footer() {
 
         <m.ul {...revealMotion(0.22, 12)} className="mt-10 flex flex-col items-center gap-1 text-center text-[1.0625rem] lg:text-[1.125rem] sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8 sm:gap-y-3 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&>li]:flex [&>li]:min-h-11 [&>li]:items-center sm:[&_a]:min-h-0 sm:[&>li]:min-h-0">
           <li>
-            <a href={telHref()} className={linkClass}>
-              {primaryPhone.display}
-            </a>
-          </li>
-          {/* `!` so the row's `[&>li]:flex` tap-target rule cannot reveal separators on phones. */}
-          <li aria-hidden className="hidden! text-gold-300/40 sm:block!">
-            ·
-          </li>
-          <li>
             <a
               href={whatsappHref(t.whatsappMessage)}
               target="_blank"
@@ -62,11 +53,12 @@ export function Footer() {
               WhatsApp
             </a>
           </li>
+          {/* `!` so the row's `[&>li]:flex` tap-target rule cannot reveal separators on phones. */}
           <li aria-hidden className="hidden! text-gold-300/40 sm:block!">
             ·
           </li>
           <li>
-            <a href={mailtoHref(t.emailSubject)} className={`${linkClass} [overflow-wrap:anywhere]`}>
+            <a href={mailtoHref(t.emailSubject)} className={`${linkClass} text-[clamp(0.8rem,4.2vw,1.0625rem)] whitespace-nowrap lg:text-[1.125rem]`}>
               {site.contact.email}
             </a>
           </li>

@@ -15,7 +15,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
       lang={target}
       aria-label={target === 'ml' ? 'മലയാളത്തിൽ കാണുക' : 'View in English'}
       className={cn(
-        'inline-flex h-11 shrink-0 items-center rounded-full border border-gold-500/60 px-2.5 text-[0.875rem] font-semibold whitespace-nowrap text-plum-900 sm:px-4 sm:text-[0.9375rem]',
+        'inline-flex h-11 shrink-0 items-center rounded-full border border-gold-500/60 px-2.5 text-[0.875rem] font-semibold whitespace-nowrap text-plum-900 max-[374px]:px-2 max-[374px]:text-[0.8125rem] sm:px-4 sm:text-[0.9375rem]',
         'transition-colors duration-500 ease-luxe hover:border-plum-900 hover:bg-plum-900 hover:text-ivory',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500',
         className,
