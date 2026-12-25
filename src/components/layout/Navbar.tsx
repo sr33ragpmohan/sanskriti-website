@@ -57,15 +57,15 @@ export function Navbar() {
       >
         <a
           href="#top"
-          className="flex items-center gap-3.5 rounded-full max-[479px]:gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500"
+          className="flex min-w-0 items-center gap-3.5 rounded-full max-[479px]:gap-2.5 max-[374px]:gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500"
           aria-label={t.common.backToTop}
           onClick={() => setMenuOpen(false)}
         >
-          <Logo decorative className="size-11 ring-1 ring-gold-500/30 lg:size-12" />
-          {/* The medallion carries the name on its own on the very smallest phones. */}
-          <span className="flex flex-col leading-none max-[349px]:hidden">
-            <span lang="en" className="font-serif text-[1.4rem] font-medium tracking-[0.24em] uppercase max-[479px]:text-[1.2rem] max-[479px]:tracking-[0.1em] max-[389px]:text-[1.1rem] max-[389px]:tracking-[0.04em]">{site.name}</span>
-            <span className="mt-1.5 text-[0.6875rem] font-semibold tracking-[0.16em] text-gold-600 uppercase max-[479px]:hidden xl:max-w-48 xl:leading-[1.3]">
+          <Logo decorative className="size-11 shrink-0 ring-1 max-[374px]:size-9 max-[349px]:size-8 ring-gold-500/30 lg:size-12" />
+          {/* The full business name shows at every width; small phones tighten the medallion and type to fit it. */}
+          <span className="flex min-w-0 flex-col leading-none">
+            <span lang="en" className="font-serif text-[1.4rem] font-medium tracking-[0.24em] uppercase max-[479px]:text-[1.2rem] max-[479px]:tracking-[0.1em] max-[389px]:text-[1.1rem] max-[389px]:tracking-[0.04em] max-[349px]:text-[1rem]">{site.name}</span>
+            <span className="mt-1.5 text-[0.6875rem] font-semibold tracking-[0.16em] text-gold-600 uppercase max-[479px]:mt-1 max-[479px]:text-[0.625rem] max-[479px]:leading-[1.2] max-[479px]:tracking-[0.02em] max-[374px]:tracking-normal max-[349px]:text-[0.5625rem] xl:max-w-48 xl:leading-[1.3]">
               {t.tagline}
             </span>
           </span>
