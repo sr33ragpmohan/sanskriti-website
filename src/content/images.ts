@@ -3,8 +3,8 @@ import type { ImageAsset } from '../lib/images'
 /**
  * ALL SITE IMAGERY LIVES HERE.
  *
- * The hero is a stock photograph (Unsplash, marked `placeholder`). Every other
- * image is Sanskriti's own photograph, stored in /public/images/.
+ * The hero and the About inset (oil lamp) are stock photographs (Unsplash, marked
+ * `placeholder`). Every other image is Sanskriti's own, in /public/images/.
  *
  * To add or replace one:
  *   1. Put the file in /public/images/ (WebP, about 1600px on the long side).
@@ -36,10 +36,12 @@ export const images = {
     position: '45% 50%',
   },
   aboutDetail: {
-    src: '/images/lotus-garlands.webp',
-    alt: 'A pair of wedding garlands made of pink lotus petals',
-    altMl: 'താമരപ്പൂക്കൾ കൊണ്ട് ഒരുക്കിയ വിവാഹമാലകൾ',
-    position: '45% 50%',
+    src: 'https://images.unsplash.com/photo-1775427528127-a66ce3bb2bcb',
+    alt: 'A lit brass oil lamp',
+    altMl: 'തെളിഞ്ഞു നിൽക്കുന്ന ഓട്ടുവിളക്ക്',
+    placeholder: true,
+    credit: 'https://unsplash.com/photos/a-brass-oil-lamp-with-two-flames-burning-7tzPYzbCQtM',
+    position: '40% 50%',
   },
   featuredService: {
     src: '/images/golden-mandapam.webp',

@@ -41,7 +41,7 @@ have a Malayalam `altMl` beside `alt` in `src/content/images.ts`.
 
 ## Photographs
 
-The hero is a stock photograph (Unsplash). Every other image is Sanskriti's own, in `public/images/`.
+The hero and the oil lamp in About are stock photographs (Unsplash). Every other image is Sanskriti's own, in `public/images/`.
 
 1. Add the photo to `public/images/…` as WebP, about 1600px on the long side.
 2. In `src/content/images.ts`, point `src` at it and update `alt` and `altMl`.
