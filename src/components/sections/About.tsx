@@ -16,7 +16,7 @@ import { SectionHeading } from '../ui/SectionHeading'
  * Desktop places the photographs in the left column beside both text blocks.
  *
  * Depth: the two photographs unveil in turn and drift at different speeds, and
- * the inset garland photograph moves ahead of the portrait as a separate layer.
+ * the inset temple photograph moves ahead of the portrait as a separate layer.
  */
 export function About() {
   const { about } = useCopy()

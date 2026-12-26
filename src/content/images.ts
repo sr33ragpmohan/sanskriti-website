@@ -36,10 +36,9 @@ export const images = {
     position: '45% 50%',
   },
   aboutDetail: {
-    src: '/images/lotus-garlands.webp',
-    alt: 'A pair of wedding garlands made of pink lotus petals',
-    altMl: 'താമരപ്പൂക്കൾ കൊണ്ട് ഒരുക്കിയ വിവാഹമാലകൾ',
-    position: '45% 50%',
+    src: '/images/temple-marigold-pavilion.webp',
+    alt: 'A temple pavilion with its roof covered in yellow and orange marigold garlands',
+    altMl: 'ചെണ്ടുമല്ലിപ്പൂക്കൾ കൊണ്ട് അലങ്കരിച്ച ക്ഷേത്ര മണ്ഡപം',
   },
   featuredService: {
     src: '/images/golden-mandapam.webp',
@@ -57,8 +56,8 @@ export const images = {
 /**
  * Gallery photographs, no captions. On desktop the masonry fills column by
  * column, so items 1, 3 and 5 form the top row and 2, 4 and 6 the second row.
- * Garlands (portrait) and stages (landscape) alternate to match the tile shapes
- * in Gallery.tsx: portrait, landscape, landscape, portrait, portrait, landscape.
+ * Portrait and landscape photographs are ordered to match the tile shapes in
+ * Gallery.tsx: portrait, landscape, landscape, portrait, portrait, landscape.
  */
 export const galleryImages: ImageAsset[] = [
   {
@@ -67,22 +66,19 @@ export const galleryImages: ImageAsset[] = [
     altMl: 'താമരയിലയിൽ വെച്ചിരിക്കുന്ന ചുവന്ന റോസാപ്പൂ വിവാഹമാലകൾ',
   },
   {
-    src: '/images/gallery/ganesha-stage.webp',
-    alt: 'A wedding stage with a Ganesha emblem, pink lighting and red and white flowers',
-    altMl: 'ഗണപതി രൂപവും പൂക്കളും കൊണ്ട് അലങ്കരിച്ച വിവാഹ സ്റ്റേജ്',
-    position: '52% 50%',
+    src: '/images/gallery/krishna-stage.webp',
+    alt: 'A wedding stage with a golden Krishna statue, a carved sofa and hanging flowers',
+    altMl: 'കൃഷ്ണ വിഗ്രഹവും പൂക്കളും കൊണ്ട് അലങ്കരിച്ച വിവാഹ സ്റ്റേജ്',
   },
   {
-    src: '/images/gallery/floral-arch-stage.webp',
-    alt: 'A reception stage with a round floral arch behind a white sofa',
-    altMl: 'പൂക്കൾ കൊണ്ടുള്ള വൃത്താകൃതിയിലുള്ള കമാനവും വെള്ള സോഫയുമുള്ള റിസപ്ഷൻ സ്റ്റേജ്',
-    position: '52% 50%',
+    src: '/images/gallery/ganesha-sofa-stage.webp',
+    alt: 'A cream and green wedding stage with a Ganesha emblem, a gold and white sofa and pink roses',
+    altMl: 'ഗണപതി രൂപവും റോസാപ്പൂക്കളും കൊണ്ട് അലങ്കരിച്ച വിവാഹ സ്റ്റേജ്',
   },
   {
-    src: '/images/gallery/jasmine-rose-garlands.webp',
-    alt: 'A pair of jasmine and red rose wedding garlands with gold details',
-    altMl: 'മുല്ലപ്പൂവും ചുവന്ന റോസാപ്പൂവും കോർത്ത വിവാഹമാലകൾ',
-    position: '50% 60%',
+    src: '/images/gallery/golden-mandapam-ganesha.webp',
+    alt: 'A golden mandapam with hanging flowers, and a Ganesha statue on a bed of rose petals in front',
+    altMl: 'പൂക്കൾ കൊണ്ട് അലങ്കരിച്ച സ്വർണ്ണനിറമുള്ള മണ്ഡപവും മുന്നിൽ ഗണപതി വിഗ്രഹവും',
   },
   {
     src: '/images/gallery/tulsi-garlands.webp',
