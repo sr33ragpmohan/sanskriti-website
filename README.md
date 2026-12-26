@@ -39,19 +39,16 @@ English is served at `/` and Malayalam at `/ml/`; the button in the header links
 When English text changes, update the matching entry in `src/content/ml.ts`. Image descriptions
 have a Malayalam `altMl` beside `alt` in `src/content/images.ts`.
 
-## Replacing placeholder photography
+## Photographs
 
-Every image is currently an Unsplash placeholder (Hindu / Kerala wedding imagery) marked
-`placeholder: true`. They are **not** photographs of Sanskriti events.
+The hero is a stock photograph (Unsplash). Every other image is Sanskriti's own, in `public/images/`.
 
-1. Add the photo to `public/images/…` (e.g. `public/images/gallery/guruvayur-ceremony.jpg`).
-2. In `src/content/images.ts`, set `src: '/images/gallery/guruvayur-ceremony.jpg'`, update `alt`, remove `placeholder`.
+1. Add the photo to `public/images/…` as WebP, about 1600px on the long side.
+2. In `src/content/images.ts`, point `src` at it and update `alt` and `altMl`.
 3. Optional: `position: '50% 30%'` fine-tunes the crop.
 
-The gallery's "visual inspiration" note disappears automatically once no gallery item is a placeholder.
-The mosaic layout repeats every six images, so adding more keeps it balanced.
-
-Local images are served as-is — export them at a sensible size (≈2400px wide for the hero, ≈1400px for gallery tiles) and compress them (WebP/AVIF or quality ~75 JPEG).
+The gallery's tile shapes repeat every six images (portrait, landscape, landscape, portrait, portrait, landscape);
+keep to that order when adding more. Only use photos without another business's watermark.
 
 ## Structure
 

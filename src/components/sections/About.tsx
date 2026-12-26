@@ -3,7 +3,6 @@ import { images } from '../../content/images'
 import { Accented, useCopy } from '../../i18n/locale'
 import { revealMotion } from '../../lib/motion'
 import { Container } from '../ui/Container'
-import { DepthLayer } from '../ui/DepthLayer'
 import { LotusMark, Ornament } from '../ui/Lotus'
 import { ParallaxMedia } from '../ui/ParallaxMedia'
 import { Reveal } from '../ui/Reveal'
@@ -12,11 +11,8 @@ import { SectionHeading } from '../ui/SectionHeading'
 /**
  * Opening section: temple weddings (Guruvayur first, other Kerala temples too),
  * where Sanskriti plans them, and the promise.
- * Mobile reads heading → story → temples → promise → photographs → principles.
- * Desktop places the photographs in the left column beside both text blocks.
- *
- * Depth: the two photographs unveil in turn and drift at different speeds, and
- * the inset lamp photograph moves ahead of the portrait as a separate layer.
+ * Mobile reads heading → story → temples → promise → photograph → principles.
+ * Desktop places the photograph in the left column beside both text blocks.
  */
 export function About() {
   const { about } = useCopy()
@@ -82,31 +78,15 @@ export function About() {
             </Reveal>
           </div>
 
-          {/* Editorial pair, sticky on desktop so the photographs stay beside the longer story. */}
+          {/* Sticky on desktop so the photograph stays beside the longer story. */}
           <div className="relative mb-14 self-start lg:sticky lg:top-28 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-4 lg:mb-0">
             <ParallaxMedia
               image={images.about}
-              sizes="(min-width: 1024px) 32vw, 80vw"
+              sizes="(min-width: 1024px) 34vw, (min-width: 640px) 65vw, 90vw"
               widths={[480, 720, 960, 1280]}
               distance={22}
-              className="aspect-[3/4] w-[78%] bg-sand sm:w-[80%]"
+              className="aspect-[3/4] w-full bg-sand sm:mx-auto sm:w-[70%] lg:mx-0 lg:w-[88%]"
             />
-            <DepthLayer distance={-18} className="absolute right-0 -bottom-14 w-[50%] sm:-bottom-16">
-              <ParallaxMedia
-                image={images.aboutDetail}
-                sizes="(min-width: 1024px) 20vw, 50vw"
-                widths={[320, 560, 800]}
-                distance={30}
-                delay={0.25}
-                className="aspect-[4/5] border-[6px] border-ivory bg-sand sm:border-8"
-              >
-                {/* Warm glow over the lamp flame. */}
-                <div
-                  aria-hidden
-                  className="glow-breathe pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_38%_58%,rgba(255,196,110,0.32),transparent_45%)] mix-blend-screen"
-                />
-              </ParallaxMedia>
-            </DepthLayer>
           </div>
 
           {/* Two-up on phones (titles only) so the list scans at a glance; descriptions from sm. */}
