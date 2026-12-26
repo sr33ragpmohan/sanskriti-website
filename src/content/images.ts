@@ -3,8 +3,8 @@ import type { ImageAsset } from '../lib/images'
 /**
  * ALL SITE IMAGERY LIVES HERE.
  *
- * The hero and the About inset (oil lamp) are stock photographs (Unsplash, marked
- * `placeholder`). Every other image is Sanskriti's own, in /public/images/.
+ * The hero is a stock photograph (Unsplash, marked `placeholder`). Every other
+ * image is Sanskriti's own photograph, stored in /public/images/.
  *
  * To add or replace one:
  *   1. Put the file in /public/images/ (WebP, about 1600px on the long side).
@@ -16,7 +16,7 @@ import type { ImageAsset } from '../lib/images'
  * Only use photographs Sanskriti owns or has permission to publish — none with
  * another business's watermark.
  *
- * Crops: the hero sits in a tall arch, the About images are portrait, the
+ * Crops: the hero sits in a tall arch, the About image is portrait, the
  * featured service image is roughly square. `position` fine-tunes the crop.
  */
 
@@ -34,14 +34,6 @@ export const images = {
     alt: 'A golden Ganesha statue with a pink flower garland, beside a decorated brass lamp at a hall entrance',
     altMl: 'ഹാളിന്റെ പ്രവേശന കവാടത്തിൽ പൂമാല ചാർത്തിയ ഗണപതി വിഗ്രഹവും അലങ്കരിച്ച നിലവിളക്കും',
     position: '45% 50%',
-  },
-  aboutDetail: {
-    src: 'https://images.unsplash.com/photo-1775427528127-a66ce3bb2bcb',
-    alt: 'A lit brass oil lamp',
-    altMl: 'തെളിഞ്ഞു നിൽക്കുന്ന ഓട്ടുവിളക്ക്',
-    placeholder: true,
-    credit: 'https://unsplash.com/photos/a-brass-oil-lamp-with-two-flames-burning-7tzPYzbCQtM',
-    position: '40% 50%',
   },
   featuredService: {
     src: '/images/golden-mandapam.webp',
