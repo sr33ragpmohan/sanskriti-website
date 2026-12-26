@@ -36,9 +36,10 @@ export const images = {
     position: '45% 50%',
   },
   aboutDetail: {
-    src: '/images/temple-marigold-pavilion.webp',
-    alt: 'A temple pavilion with its roof covered in yellow and orange marigold garlands',
-    altMl: 'ചെണ്ടുമല്ലിപ്പൂക്കൾ കൊണ്ട് അലങ്കരിച്ച ക്ഷേത്ര മണ്ഡപം',
+    src: '/images/lotus-garlands.webp',
+    alt: 'A pair of wedding garlands made of pink lotus petals',
+    altMl: 'താമരപ്പൂക്കൾ കൊണ്ട് ഒരുക്കിയ വിവാഹമാലകൾ',
+    position: '45% 50%',
   },
   featuredService: {
     src: '/images/golden-mandapam.webp',
