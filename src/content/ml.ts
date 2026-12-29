@@ -2,7 +2,7 @@ import type { SiteCopy } from './en'
 import { services } from './services'
 
 /**
- * Malayalam copy (served at /ml/). Same shape as en.ts.
+ * Malayalam copy (the default language, served at /). Same shape as en.ts.
  *
  * `about.paragraphs` and `about.highlights` are the client's own text: keep them
  * word for word. Everything else follows their style — respectful and clear,
@@ -59,7 +59,7 @@ const serviceCopy: Record<string, { title: string; description: string }> = {
   },
 }
 
-/** Browser title and search/social text for /ml/. The English equivalents are in index.html. */
+/** Browser title and search/social text for the Malayalam page. The English equivalents are in index.html. */
 export const mlMeta = {
   title: 'സംസ്കൃതി വെഡ്ഡിംഗ് പ്ലാനേഴ്സ് | ഗുരുവായൂർ, കേരള ക്ഷേത്ര വിവാഹങ്ങൾ · തിരുവനന്തപുരം',
   description:

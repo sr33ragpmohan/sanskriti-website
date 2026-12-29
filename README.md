@@ -9,7 +9,7 @@ React 19 · TypeScript · Vite 7 · Tailwind CSS 4 · Framer Motion (LazyMotion)
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # typecheck → client build → SSR build → prerender into dist/index.html
+npm run build      # typecheck → client build → SSR build → prerender into dist/index.html and dist/en/index.html
 npm run preview    # serve the production build
 ```
 
@@ -29,13 +29,14 @@ npm run preview    # serve the production build
 | Headings, buttons, form labels (English) | `src/content/en.ts` |
 | **All Malayalam text**, including its SEO title/description | `src/content/ml.ts` |
 | Enquiry form event types | `src/content/enquiry.ts` |
-| SEO title/description, Open Graph, JSON-LD | `index.html` |
+| English SEO title/description, Open Graph, JSON-LD | `index.html` |
 
 Contact details also appear in `index.html` (JSON-LD + `<noscript>`) — update both when they change.
 
 ## Languages
 
-English is served at `/` and Malayalam at `/ml/`; the button in the header links between them.
+Malayalam is the default, served at `/`; English is at `/en/`. The button in the header links between them.
+The old `/ml/` address redirects to `/` (`public/_redirects`).
 When English text changes, update the matching entry in `src/content/ml.ts`. Image descriptions
 have a Malayalam `altMl` beside `alt` in `src/content/images.ts`.
 
