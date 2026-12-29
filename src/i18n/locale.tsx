@@ -4,16 +4,16 @@ import { ml } from '../content/ml'
 
 export type Locale = 'en' | 'ml'
 
-/** Each language has its own URL, so pages can be shared, bookmarked and indexed separately. */
-export const localePaths: Record<Locale, string> = { en: '/', ml: '/ml/' }
+/** Malayalam is the default language. Each language has its own URL, so pages can be shared, bookmarked and indexed separately. */
+export const localePaths: Record<Locale, string> = { ml: '/', en: '/en/' }
 
 const copies: Record<Locale, SiteCopy> = { en, ml }
 
 export function localeFromPath(pathname: string): Locale {
-  return /^\/ml(\/|$)/.test(pathname) ? 'ml' : 'en'
+  return /^\/en(\/|$)/.test(pathname) ? 'en' : 'ml'
 }
 
-const LocaleContext = createContext<Locale>('en')
+const LocaleContext = createContext<Locale>('ml')
 
 export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
   return <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>

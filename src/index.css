@@ -80,7 +80,7 @@
 }
 
 /* ---------------------------------------------------------------------------
- * Malayalam (/ml/). Unlayered, so these win over the utility classes.
+ * Malayalam (the default language). Unlayered, so these win over the utility classes.
  * The script is wider and taller than Latin, needs room for its vowel signs and
  * conjuncts, and has no italic or letter-spaced form.
  * ------------------------------------------------------------------------ */

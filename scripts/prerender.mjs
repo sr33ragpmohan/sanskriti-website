@@ -1,5 +1,5 @@
-// Injects server-rendered markup into dist/index.html (English) and
-// dist/ml/index.html (Malayalam) so the page content,
+// Injects server-rendered markup into dist/index.html (Malayalam, the default)
+// and dist/en/index.html (English) so the page content,
 // headings and hero image are in the HTML for search engines, social previews
 // and a fast first paint. Runs after `vite build` and `vite build --ssr`
 // (see the `build` script in package.json). Build time only — nothing is
@@ -34,8 +34,9 @@ function swap(html, pattern, value) {
 }
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-const mlUrl = 'https://sanskritieventplanners.online/ml/'
+const mlUrl = 'https://sanskritieventplanners.online/'
 
+// index.html carries the English text; the Malayalam page swaps in its own.
 let mlTemplate = template
 for (const [pattern, value] of [
   [/(<html lang=")[^"]*(")/, 'ml'],
@@ -50,9 +51,9 @@ for (const [pattern, value] of [
   mlTemplate = swap(mlTemplate, pattern, value)
 }
 
-await writeFile(templatePath, template.replace('<!--app-html-->', () => render('en')))
-await mkdir(new URL('../dist/ml/', import.meta.url), { recursive: true })
-await writeFile(new URL('../dist/ml/index.html', import.meta.url), mlTemplate.replace('<!--app-html-->', () => render('ml')))
+await writeFile(templatePath, mlTemplate.replace('<!--app-html-->', () => render('ml')))
+await mkdir(new URL('../dist/en/', import.meta.url), { recursive: true })
+await writeFile(new URL('../dist/en/index.html', import.meta.url), template.replace('<!--app-html-->', () => render('en')))
 await rm(new URL('../dist-ssr', import.meta.url), { recursive: true, force: true })
 
-console.log('Prerendered dist/index.html and dist/ml/index.html')
+console.log('Prerendered dist/index.html and dist/en/index.html')
